@@ -1,19 +1,19 @@
-import Head from 'next/head'
-import Catalogue from '../src/components/Catalogue/Catalogue'
-import Navbar from '../src/components/Header/Navbar'
-import HeroMini from '../src/components/Ui/HeroMini'
+import Head from "next/head";
+import Catalogue from "../src/components/Catalogue/Catalogue";
+import Navbar from "../src/components/Header/Navbar";
 
-export default function gallery() {
+export default function GalleryPage() {
   return (
-      <>
-        <Head>
-          <title>Gallery - Ghana Scrabble Association</title>
-          <meta name="description" content="Gallery SCAG,  SCAG is an Ghana Scrabble Association Based In Ghana"/>
-          <meta name="keyword" content="Gallery SCAG, Gallery Ghana Scrabble Association, Gallery Ghana Scrabble Website, Gallery Ghana Scrabble Association, Gallery SCAG"/>
-        </Head>
-       <Navbar styleName="inner_menu"/>
-       <HeroMini main={"Gallery"} bgImg={"tag"}/>
-       <Catalogue/>
-      </>
-  )
+    <>
+      <Head>
+        <title>Championship Gallery — Ghana Scrabble Association</title>
+        <meta
+          name="description"
+          content="Explore the Scrabble Association of Ghana (SCAG) responsive masonry photo archive and Cinematic Mode theater."
+        />
+      </Head>
+      <Navbar styleName="inner_menu" />
+      <Catalogue />
+    </>
+  );
 }

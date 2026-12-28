@@ -1,47 +1,48 @@
-import Head from 'next/head'
-import HeroMini from '../../src/components/Ui/HeroMini'
-import NewsPage from '../../src/components/Ui/NewsPage'
-import getPost from '../../lib/helper'
-import fetcher from '../../lib/fetcher'
-import { useRouter } from 'next/router'
-import { SWRConfig } from 'swr'
+import Head from "next/head";
+import Navbar from "../../src/components/Header/Navbar";
+import NewsPage from "../../src/components/Ui/NewsPage";
+import { readArticles } from "../../lib/newsStore";
 
-
-
-export default function Post(props) {
-  const router = useRouter();
-  const {postId} = router.query;
-  const {data, isLoading, isError} = fetcher(`/api/posts/${postId}`);
-    
-
+export default function PostDetailPage({ article, related }) {
   return (
-      <div>
-        <Head>
-          <title>Post - Ogun State Scrabble Association</title>
-          <meta name="description" content="Post,  OSSA is an Ogun State Scrabble Association Based In Nigeria"/>
-          <meta name="keyword" content="Post"/>
-        </Head>
-       <HeroMini bannerText={`Headline`}/>
-       
-       <SWRConfig value={props.fallback}>
-          <NewsPage {...data}/>
-       </SWRConfig>
-
-      
-      </div>
-  )
+    <>
+      <Head>
+        <title>
+          {article
+            ? `${article.title} — Ghana Scrabble Association`
+            : "Article Not Found — Ghana Scrabble Association"}
+        </title>
+        <meta
+          name="description"
+          content={
+            article?.excerpt ||
+            "Official news story from the Scrabble Association of Ghana (SCAG)."
+          }
+        />
+      </Head>
+      <Navbar styleName="inner_menu" />
+      <NewsPage article={article} related={related} />
+    </>
+  );
 }
 
-
-export async function getServerSideProps({ params }){
-  const posts = await getPost(params.postId)
+export async function getServerSideProps({ params }) {
+  const articles = readArticles().sort(
+    (a, b) =>
+      new Date(b.publishedAt || 0).getTime() -
+      new Date(a.publishedAt || 0).getTime()
+  );
+  const slug = String(params.postId || "");
+  const article =
+    articles.find((a) => a.slug === slug || String(a.id) === slug) || null;
+  const related = article
+    ? articles.filter((a) => a.slug !== article.slug).slice(0, 3)
+    : [];
 
   return {
     props: {
-      fallback: {
-        'api/posts/' : posts
-      },
-      
-    }
-  }
+      article,
+      related,
+    },
+  };
 }

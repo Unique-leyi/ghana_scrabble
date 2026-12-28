@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from 'next/link';
+import { FiArrowRight } from 'react-icons/fi';
 import MajorText from "../Ui/MajorText"
 import ResourceList from '../Ui/ResourceList';
 
@@ -57,10 +58,16 @@ function Resource() {
                 }
              </div> 
 
-             <div className='py-4 lg:mt-4'>
-                <div className='bg-black resource_btn hover:bg-siteyellow hover:text-black w-full lg:mx-auto text-white py-4 px-10 rounded-lg flex justify-center items-center cursor-pointer'>
-                    <Link href={`/resources`}>View More Resources</Link>
-                </div>
+             <div className='py-6 lg:mt-4 flex justify-center'>
+                <Link
+                    href="/resources"
+                    className="inline-flex items-center gap-3 rounded-full bg-black hover:bg-siteyellow text-white hover:text-black pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group"
+                >
+                    <span>View More Resources</span>
+                    <span className="w-8 h-8 rounded-full bg-siteyellow group-hover:bg-black text-black group-hover:text-siteyellow flex items-center justify-center">
+                        <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                </Link>
             </div>      
 
         </section>

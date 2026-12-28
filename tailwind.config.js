@@ -28,11 +28,28 @@ module.exports = {
       lightblack: "rgba(0,0,0,0.98)",
       white: "#fff",
       ash: "#f2f2f2",
+      transparent: "transparent",
+      current: "currentColor",
+      /* Ghana Independence Scrabble Cup 2027 palette */
+      gisc: {
+        cream: "#FAF7F0",
+        "cream-deep": "#F2EBDC",
+        "cream-card": "#FFFDF9",
+        green: "#0D3B22",
+        "green-deep": "#082817",
+        "green-soft": "#165232",
+        gold: "#D4A024",
+        "gold-bright": "#E8B93A",
+        "gold-muted": "#B88A1E",
+        red: "#C81E2B",
+        ink: "#12241A",
+      },
     },
     
     fontFamily: {
       inter: ["Inter", "sans-serif"],
       montserrat: ["Montserrat", "sans-serif"],
+      playfair: ["Playfair Display", "Georgia", "serif"],
     },
     
   },

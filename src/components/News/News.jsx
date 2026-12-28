@@ -1,95 +1,85 @@
-import Link from 'next/link'
-import styles from './News.module.css'
-import Slider from 'react-slick'
-import Post from '../Blog/Post'
-import fetcher from '../../../lib/fetcher'
-import { NewsData } from '../../../pages/api/newsdata'
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { FiArrowRight } from "react-icons/fi";
+import { HiStar } from "react-icons/hi2";
+import Post from "../Blog/Post";
 
 function News() {
-    const settings = {
-        dots: false,
-        autoplay: true,
-        speed: 6000,
-        autoplaySpeed: 6000,
-        infinite: true,
-        swipeToSlide: true,
-        slidesToShow: 3,
-        slidesToScroll:1,
-        initialSlide: 0,
-        arrows: true,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 3,
-                    slidesToScroll: 2,
-                    infinite: true,
-                    dots: true,
-                    arrows: false,
-                }
-            },
+  const [articles, setArticles] = useState([]);
 
-            {
-                breakpoint: 600,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    initialSlide: 2,
-                    arrows: false,
-                }
-            },
+  useEffect(() => {
+    let active = true;
+    fetch("/api/news")
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && Array.isArray(data.articles)) {
+          setArticles(data.articles.slice(0, 3));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
-            {
-                breakpoint: 300,
-                settings: {
-                    slideToShow: 1,
-                    slidesToScroll: 1,
-                    arrows: false,
-                }
-            }
-        ]
-    }
+  const lead = articles[0];
+  const secondary = articles.slice(1, 3);
 
-    // const {data, isLoading, isError} = fetcher('api/posts');
+  return (
+    <section className="bg-gisc-cream bg-grid-cream py-20 lg:py-28 px-5 sm:px-8 border-y border-black/10">
+      <div className="max-w-6xl mx-auto">
+        {/* Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gisc-green/10 border border-gisc-gold/40 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-gisc-green">
+              <HiStar className="w-3.5 h-3.5 text-gisc-gold-muted" />
+              <span>SCAG Newsroom</span>
+            </div>
+            <h2 className="mt-4 font-montserrat text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black tracking-tight">
+              Latest News{" "}
+              <span className="font-playfair font-normal italic text-gisc-gold-muted">
+                &amp; Events
+              </span>
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base text-black/70 leading-relaxed">
+              Official announcements, tournament recaps, and continental updates
+              from the Scrabble Association of Ghana.
+            </p>
+          </div>
 
-    //Stores the latest post
-    let latest = [];
-    // latest = NewsData.filter((item,i) => item[i] < 5);
-    latest = NewsData.slice(0,5);
+          <Link
+            href="/news"
+            className="self-start md:self-auto inline-flex items-center gap-3 rounded-full bg-black hover:bg-siteyellow text-white hover:text-black pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group shrink-0"
+          >
+            <span>View All News</span>
+            <span className="w-8 h-8 rounded-full bg-siteyellow group-hover:bg-black text-black group-hover:text-siteyellow flex items-center justify-center">
+              <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </div>
 
-
-   
-    return (
-        <section className={`bg-ash flex py-20 justify-center items-center flex-col`}>
-            
-            <div className="lg:my-8 lg:w-[60%] lg:mx-auto mx-4 flex justify-center items-center flex-col">
-                <h3 className='text-black text-3xl lg:text-5xl font-extrabold text-center'>Latest Articles and Events</h3>
-                <p className="my-2 leading-snug text-black text-center text-[1rem]">Get the Latest Happenings and Updates on Events in Scrabble in Ghana Scrabble Association (SCAG). 
-                </p>
+        {/* Asymmetric 12-Column Editorial Magazine Bento Grid */}
+        {lead && (
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7">
+              <Post {...lead} index={0} variant="poster" />
             </div>
 
-            <div className="w-full lg:max-w-[85%] lg:p-6 mx-4 md:mx-auto flex justify-around items-center md:flex-row flex-col">
-
-                {/* News Slider Carousel */}
-                    <div className="w-full my-10 lg:w-[95%]">
-                        <Slider {...settings} className="grid gap-10">
-                            {
-                                latest.map((item, i) => (
-                                    <Post key={i} {...item}/>
-                                ))
-                            }
-                        </Slider>
-                    </div>
-
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              {secondary.map((item, idx) => (
+                <Post
+                  key={item.slug}
+                  {...item}
+                  index={idx + 1}
+                  variant="compact"
+                />
+              ))}
             </div>
-
-            <div className='news_cta flex justify-center items-center flex-col'>
-                <Link href={`/news`}>Read More News</Link>
-            </div>
-
-
-        </section>
-    )
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
 
-export default News
+export default News;

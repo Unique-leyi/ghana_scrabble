@@ -37,11 +37,13 @@ function MyApp({ Component, pageProps }) {
             <Loader/>  
             : 
            <div>
-             {/* <Header/> */}
-              <Layout>
-                <Component {...pageProps} />
-            </Layout>
-    
+             {Component.standaloneLayout ? (
+               <Component {...pageProps} />
+             ) : (
+               <Layout>
+                 <Component {...pageProps} />
+               </Layout>
+             )}
            </div>
 
         }
