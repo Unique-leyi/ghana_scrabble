@@ -1,32 +1,29 @@
-import "@fortawesome/fontawesome-svg-core/styles.css"; // import Font Awesome CSS
-import { config } from "@fortawesome/fontawesome-svg-core";
-config.autoAddCss = false; // Tell Font Awesome to skip adding the CSS automatically since it's being imported above
-import '../styles/globals.css'
+import '../styles/globals.css';
 import 'remixicon/fonts/remixicon.css';
-import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import motion from 'framer-motion';
 import Layout from "../src/components/Layout/Layout.jsx";
-import Header from "../src/components/Header/Header.jsx";
-// import { Fragment } from "react";
 import Router from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Loader from "../src/components/Loader/Loader.jsx";
 
-
 function MyApp({ Component, pageProps }) {
-
   const [loader, setLoader] = useState(false);
 
-  Router.events.on('routeChangeStart', (url) => {
-    console.log(`Router is changing...`);
-      setLoader(true);
-  });
+  useEffect(() => {
+    const handleStart = () => setLoader(true);
+    const handleDone = () => setLoader(false);
 
-  Router.events.on('routeChangeComplete', (url) => {
-    console.log(`Router is complete...`);
-    setLoader(false);
-  });
+    Router.events.on("routeChangeStart", handleStart);
+    Router.events.on("routeChangeComplete", handleDone);
+    Router.events.on("routeChangeError", handleDone);
+
+    return () => {
+      Router.events.off("routeChangeStart", handleStart);
+      Router.events.off("routeChangeComplete", handleDone);
+      Router.events.off("routeChangeError", handleDone);
+    };
+  }, []);
   
 
   return (
