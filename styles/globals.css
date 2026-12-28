@@ -270,9 +270,36 @@ a {
 
 .scag-prose img {
   border-radius: 1rem;
-  margin: 1.75rem auto;
+  margin: 1.5rem auto 0.5rem;
   max-width: 100%;
   height: auto;
+  display: block;
+}
+
+.scag-prose figure {
+  margin: 2rem 0;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background: #FAF7F0;
+  border: 1px solid rgba(13, 59, 34, 0.12);
+}
+
+.scag-prose figure img {
+  margin: 0 auto;
+  border-radius: 0.85rem;
+  width: 100%;
+  object-fit: cover;
+}
+
+.scag-prose figcaption {
+  margin-top: 0.65rem;
+  padding: 0 0.5rem 0.25rem;
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: #0D3B22;
+  opacity: 0.85;
 }
 
 

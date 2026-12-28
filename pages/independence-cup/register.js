@@ -10,6 +10,7 @@ import {
   FiCheckCircle,
   FiChevronRight,
   FiCreditCard,
+  FiLock,
   FiMapPin,
   FiShield,
   FiUsers,
@@ -78,6 +79,7 @@ export default function IndependenceCupRegisterPage() {
   const [notes, setNotes] = useState("");
   const [agreed, setAgreed] = useState(false);
 
+  const [divisionLockNotice, setDivisionLockNotice] = useState("");
   const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -115,20 +117,38 @@ export default function IndependenceCupRegisterPage() {
         ? "Please enter your country or federation."
         : "",
     rating:
-      rating.trim() !== "" &&
-      (!/^\d+$/.test(rating.trim()) ||
-        parseInt(rating.trim(), 10) < 0 ||
-        parseInt(rating.trim(), 10) > 3000)
-        ? "Rating must be a whole number between 0 and 3000 (or leave blank if unrated)."
+      rating.trim() === ""
+        ? "Please enter your WESPA / PANASA rating (enter 0 if unrated)."
+        : !/^\d+$/.test(rating.trim()) ||
+          parseInt(rating.trim(), 10) < 0 ||
+          parseInt(rating.trim(), 10) > 3000
+        ? "Rating must be a whole number between 0 and 3000."
         : "",
+    agreed: !agreed
+      ? "Please accept the tournament rules and rating verification to complete registration."
+      : "",
   };
+
+  const revealStepErrors = (currentStep) => {
+    if (currentStep === 1) {
+      setTouched((prev) => ({ ...prev, fullName: true, email: true, phone: true }));
+    } else if (currentStep === 2) {
+      setTouched((prev) => ({ ...prev, country: true, rating: true }));
+    } else if (currentStep === 3) {
+      setTouched((prev) => ({ ...prev, agreed: true }));
+    }
+  };
+
+  const suggestedDivision = suggestDivisionFromRating(rating);
+  const isDivisionLocked = Boolean(suggestedDivision);
 
   const isStep1Valid =
     !fieldErrors.fullName && !fieldErrors.email && !fieldErrors.phone;
   const isStep2Valid = !fieldErrors.country && !fieldErrors.rating;
-  const isStep3Valid = Boolean(division) && agreed;
-
-  const suggestedDivision = suggestDivisionFromRating(rating);
+  const isStep3Valid =
+    Boolean(division) &&
+    (!isDivisionLocked || division === suggestedDivision) &&
+    agreed;
 
   const handleRatingChange = (val) => {
     setRating(val);
@@ -150,6 +170,10 @@ export default function IndependenceCupRegisterPage() {
     if (step === 2) {
       setTouched((prev) => ({ ...prev, country: true, rating: true }));
       if (!isStep2Valid) return;
+      if (suggestedDivision) {
+        setDivision(suggestedDivision);
+      }
+      setDivisionLockNotice("");
       setStep(3);
     }
   };
@@ -577,7 +601,10 @@ export default function IndependenceCupRegisterPage() {
                                 type="text"
                                 required
                                 value={fullName}
-                                onChange={(e) => setFullName(e.target.value)}
+                                onChange={(e) => {
+                                  setFullName(e.target.value);
+                                  markTouched("fullName");
+                                }}
                                 onBlur={() => markTouched("fullName")}
                                 placeholder="e.g. Kwame Boateng"
                                 className={inputClass(
@@ -599,7 +626,10 @@ export default function IndependenceCupRegisterPage() {
                                 type="email"
                                 required
                                 value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                onChange={(e) => {
+                                  setEmail(e.target.value);
+                                  markTouched("email");
+                                }}
                                 onBlur={() => markTouched("email")}
                                 placeholder="player@email.com"
                                 className={inputClass(
@@ -621,7 +651,10 @@ export default function IndependenceCupRegisterPage() {
                                 type="tel"
                                 required
                                 value={phone}
-                                onChange={(e) => setPhone(e.target.value)}
+                                onChange={(e) => {
+                                  setPhone(e.target.value);
+                                  markTouched("phone");
+                                }}
                                 onBlur={() => markTouched("phone")}
                                 placeholder="+233 24 000 0000"
                                 className={inputClass(
@@ -674,7 +707,10 @@ export default function IndependenceCupRegisterPage() {
                                 type="text"
                                 required
                                 value={country}
-                                onChange={(e) => setCountry(e.target.value)}
+                                onChange={(e) => {
+                                  setCountry(e.target.value);
+                                  markTouched("country");
+                                }}
                                 onBlur={() => markTouched("country")}
                                 placeholder="Ghana"
                                 className={inputClass(
@@ -703,17 +739,19 @@ export default function IndependenceCupRegisterPage() {
 
                             <div>
                               <label className="block text-xs font-bold uppercase tracking-wider text-gisc-green mb-1.5">
-                                WESPA / PANASA Rating
+                                WESPA / PANASA Rating *
                               </label>
                               <input
                                 type="text"
+                                required
                                 inputMode="numeric"
                                 value={rating}
-                                onChange={(e) =>
-                                  handleRatingChange(e.target.value)
-                                }
+                                onChange={(e) => {
+                                  handleRatingChange(e.target.value);
+                                  markTouched("rating");
+                                }}
                                 onBlur={() => markTouched("rating")}
-                                placeholder="e.g. 1840 or leave blank"
+                                placeholder="e.g. 1840 (enter 0 if unrated)"
                                 className={inputClass(
                                   touched.rating && fieldErrors.rating
                                 )}
@@ -771,16 +809,62 @@ export default function IndependenceCupRegisterPage() {
                             </h3>
                           </div>
 
+                          {isDivisionLocked && (
+                            <div className="rounded-2xl bg-gisc-gold-bright/15 border border-gisc-gold/50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-gisc-green-deep">
+                              <div className="flex items-start gap-2.5 flex-1 min-w-[200px]">
+                                <FiLock className="w-4 h-4 text-gisc-green shrink-0 mt-0.5" />
+                                <p className="leading-relaxed">
+                                  Your rating of{" "}
+                                  <strong className="font-mono">{rating.trim()}</strong>{" "}
+                                  places you in{" "}
+                                  <strong>{suggestedDivision}</strong>. To select
+                                  another division, change your rating number in
+                                  Step 2.
+                                </p>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setDivisionLockNotice("");
+                                  setStep(2);
+                                }}
+                                className="rounded-full bg-gisc-green hover:bg-gisc-green-soft text-white px-3.5 py-1.5 font-montserrat text-[11px] font-bold shrink-0"
+                              >
+                                Change Rating
+                              </button>
+                            </div>
+                          )}
+
+                          {divisionLockNotice && (
+                            <div className="rounded-xl bg-gisc-red/10 border border-gisc-red/30 px-4 py-2.5 text-xs font-semibold text-gisc-red">
+                              {divisionLockNotice}
+                            </div>
+                          )}
+
                           <div className="space-y-3">
                             {DIVISION_OPTIONS.map((opt) => {
                               const active = division === opt.value;
+                              const blocked =
+                                isDivisionLocked &&
+                                opt.value !== suggestedDivision;
+
                               return (
                                 <label
                                   key={opt.slug}
-                                  className={`flex items-start justify-between gap-4 rounded-2xl border p-4 cursor-pointer ${
-                                    active
-                                      ? "bg-gisc-green text-gisc-cream border-gisc-gold shadow-md"
-                                      : "bg-gisc-cream text-gisc-ink border-gisc-green/15 hover:border-gisc-gold/60"
+                                  onClick={(e) => {
+                                    if (blocked) {
+                                      e.preventDefault();
+                                      setDivisionLockNotice(
+                                        `You cannot select ${opt.value} with a rating of ${rating.trim()}. Please go back to Step 2 and change your rating number to select this division.`
+                                      );
+                                    }
+                                  }}
+                                  className={`flex items-start justify-between gap-4 rounded-2xl border p-4 transition-all ${
+                                    blocked
+                                      ? "bg-gisc-cream/50 text-gisc-ink/45 border-gisc-green/10 opacity-60 cursor-not-allowed"
+                                      : active
+                                      ? "bg-gisc-green text-gisc-cream border-gisc-gold shadow-md cursor-pointer"
+                                      : "bg-gisc-cream text-gisc-ink border-gisc-green/15 hover:border-gisc-gold/60 cursor-pointer"
                                   }`}
                                 >
                                   <div className="flex items-start gap-3">
@@ -789,7 +873,13 @@ export default function IndependenceCupRegisterPage() {
                                       name="division"
                                       value={opt.value}
                                       checked={active}
-                                      onChange={() => setDivision(opt.value)}
+                                      disabled={blocked}
+                                      onChange={() => {
+                                        if (!blocked) {
+                                          setDivisionLockNotice("");
+                                          setDivision(opt.value);
+                                        }
+                                      }}
                                       className="mt-1 accent-[#D4A024]"
                                     />
                                     <div>
@@ -798,23 +888,30 @@ export default function IndependenceCupRegisterPage() {
                                       </span>
                                       <p
                                         className={`text-xs mt-1 ${
-                                          active
+                                          blocked
+                                            ? "text-gisc-ink/50"
+                                            : active
                                             ? "text-gisc-cream/80"
                                             : "text-gisc-ink/70"
                                         }`}
                                       >
-                                        {opt.desc}
+                                        {blocked
+                                          ? "Locked — change your rating in Step 2 to select this division."
+                                          : opt.desc}
                                       </p>
                                     </div>
                                   </div>
                                   <span
-                                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
-                                      active
+                                    className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${
+                                      blocked
+                                        ? "bg-black/5 text-black/45"
+                                        : active
                                         ? "bg-gisc-gold-bright text-gisc-green-deep"
                                         : "bg-gisc-green/10 text-gisc-green"
                                     }`}
                                   >
-                                    {opt.code}
+                                    {blocked && <FiLock className="w-3 h-3" />}
+                                    <span>{opt.code}</span>
                                   </span>
                                 </label>
                               );
@@ -858,20 +955,37 @@ export default function IndependenceCupRegisterPage() {
                           </div>
 
                           {/* Consent Checkbox */}
-                          <label className="flex items-start gap-3 rounded-2xl bg-gisc-cream border border-gisc-gold/30 p-4 cursor-pointer text-xs text-gisc-ink/80 leading-relaxed">
-                            <input
-                              type="checkbox"
-                              checked={agreed}
-                              onChange={(e) => setAgreed(e.target.checked)}
-                              className="mt-0.5 accent-[#0D3B22]"
-                            />
-                            <span>
-                              I confirm that my rating information is accurate
-                              and agree to abide by WESPA, PANASA, and SCAG
-                              tournament regulations for the Ghana Independence
-                              Scrabble Cup 2027 ($200 USD entry fee).
-                            </span>
-                          </label>
+                          <div>
+                            <label
+                              className={`flex items-start gap-3 rounded-2xl bg-gisc-cream border p-4 cursor-pointer text-xs text-gisc-ink/80 leading-relaxed ${
+                                touched.agreed && fieldErrors.agreed
+                                  ? "border-gisc-red"
+                                  : "border-gisc-gold/30"
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={agreed}
+                                onChange={(e) => {
+                                  setAgreed(e.target.checked);
+                                  markTouched("agreed");
+                                }}
+                                className="mt-0.5 accent-[#0D3B22]"
+                              />
+                              <span>
+                                I confirm that my rating information is accurate
+                                and agree to abide by WESPA, PANASA, and SCAG
+                                tournament regulations for the Ghana
+                                Independence Scrabble Cup 2027 ($200 USD entry
+                                fee).
+                              </span>
+                            </label>
+                            {touched.agreed && fieldErrors.agreed && (
+                              <p className="mt-1.5 text-xs font-medium text-gisc-red">
+                                {fieldErrors.agreed}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       )}
 
@@ -894,36 +1008,52 @@ export default function IndependenceCupRegisterPage() {
                         )}
 
                         {step < 3 ? (
-                          <button
-                            type="button"
-                            onClick={handleNextStep}
-                            disabled={step === 1 ? !isStep1Valid : !isStep2Valid}
-                            className="inline-flex items-center gap-3 rounded-full bg-gisc-green hover:bg-gisc-green-soft disabled:opacity-45 disabled:cursor-not-allowed text-gisc-cream pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group"
+                          <div
+                            onClick={() => {
+                              const valid =
+                                step === 1 ? isStep1Valid : isStep2Valid;
+                              if (!valid) revealStepErrors(step);
+                            }}
                           >
-                            <span>
-                              {step === 1
-                                ? "Continue to Rating"
-                                : "Continue to Division"}
-                            </span>
-                            <span className="w-8 h-8 rounded-full bg-gisc-gold-bright text-gisc-green-deep flex items-center justify-center">
-                              <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                            </span>
-                          </button>
+                            <button
+                              type="button"
+                              onClick={handleNextStep}
+                              disabled={
+                                step === 1 ? !isStep1Valid : !isStep2Valid
+                              }
+                              className="inline-flex items-center gap-3 rounded-full bg-gisc-green hover:bg-gisc-green-soft disabled:opacity-45 disabled:cursor-not-allowed text-gisc-cream pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group"
+                            >
+                              <span>
+                                {step === 1
+                                  ? "Continue to Rating"
+                                  : "Continue to Division"}
+                              </span>
+                              <span className="w-8 h-8 rounded-full bg-gisc-gold-bright text-gisc-green-deep flex items-center justify-center">
+                                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                              </span>
+                            </button>
+                          </div>
                         ) : (
-                          <button
-                            type="submit"
-                            disabled={!isStep3Valid || submitting}
-                            className="inline-flex items-center justify-center gap-3 rounded-full bg-gisc-green hover:bg-gisc-green-soft disabled:opacity-45 disabled:cursor-not-allowed text-gisc-cream pl-7 pr-2.5 py-2.5 font-montserrat text-sm font-bold shadow-lg group"
+                          <div
+                            onClick={() => {
+                              if (!isStep3Valid) revealStepErrors(3);
+                            }}
                           >
-                            <span>
-                              {submitting
-                                ? "Submitting Entry..."
-                                : "Complete Registration"}
-                            </span>
-                            <span className="w-8 h-8 rounded-full bg-gisc-gold-bright text-gisc-green-deep flex items-center justify-center">
-                              <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                            </span>
-                          </button>
+                            <button
+                              type="submit"
+                              disabled={!isStep3Valid || submitting}
+                              className="inline-flex items-center justify-center gap-3 rounded-full bg-gisc-green hover:bg-gisc-green-soft disabled:opacity-45 disabled:cursor-not-allowed text-gisc-cream pl-7 pr-2.5 py-2.5 font-montserrat text-sm font-bold shadow-lg group"
+                            >
+                              <span>
+                                {submitting
+                                  ? "Submitting Entry..."
+                                  : "Complete Registration"}
+                              </span>
+                              <span className="w-8 h-8 rounded-full bg-gisc-gold-bright text-gisc-green-deep flex items-center justify-center">
+                                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                              </span>
+                            </button>
+                          </div>
                         )}
                       </div>
                     </div>

@@ -1,52 +1,148 @@
-import Image from 'next/image'
-import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
-import styles from "./about.module.css"
+import Image from "next/image";
+import Link from "next/link";
+import { FiArrowRight, FiCheckCircle } from "react-icons/fi";
+import { HiStar } from "react-icons/hi2";
 
+const AFFILIATIONS = [
+  "National Sports Authority",
+  "Ghana Olympic Committee (GOC)",
+  "WESPA & PANASA Member",
+];
+
+const SCAG_TILES = [
+  { letter: "S", pts: 1 },
+  { letter: "C", pts: 3 },
+  { letter: "A", pts: 1 },
+  { letter: "G", pts: 2 },
+];
 
 function About() {
+  return (
+    <section className="bg-gisc-cream bg-grid-cream py-20 lg:py-28 px-5 sm:px-8">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left: Editorial Copy & Credentials */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gisc-green/10 border border-gisc-gold/40 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-gisc-green">
+              <HiStar className="w-3.5 h-3.5 text-gisc-gold-muted" />
+              <span>About SCAG · Established 1988</span>
+            </div>
 
+            <h2 className="mt-5 font-montserrat text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black leading-[1.06] tracking-tight">
+              Scrabble,{" "}
+              <span className="font-playfair font-normal italic text-gisc-gold-muted">
+                A Mental Sport
+              </span>
+            </h2>
 
+            <div className="mt-5 h-px w-20 bg-gisc-gold" />
 
-    return (
-        <section className={`w-full lg:max-w-[85%] lg:mx-auto my-4 lg:my-16 lg:p-0 p-4`}>
+            <p className="mt-6 text-sm sm:text-base text-black/75 leading-[1.82]">
+              The <strong>Scrabble Association of Ghana (SCAG)</strong> is a
+              recognized and affiliated sporting discipline under the National
+              Sports Authority and the Ministry of Youth and Sports, playing a
+              pivotal role within the Ghana Olympic Committee (GOC).
+            </p>
 
-            <div className="grid lg:grid-cols-2 grid-cols-1 justify-between items-center gap-16 lg:gap-x-24 my-16">
+            <p className="mt-4 text-sm sm:text-base text-black/75 leading-[1.82]">
+              As the sole recognized association mandated to organize, develop,
+              and promote Scrabble in Ghana, SCAG is a proud member of the{" "}
+              <strong>
+                World English-Language Scrabble Players Association (WESPA)
+              </strong>{" "}
+              and the{" "}
+              <strong>Pan-African Scrabble Association (PANASA)</strong>.
+            </p>
 
-                <div className="lg:my-16  lg:mx-0">
-                    <h3 className="text-sitered font-semibold text-xl">About SCAG</h3>
-                    <h5 className="my-2 text-3xl lg:text-5xl text-black font-extrabold font-montserrat">Scrabble, A Mental Sport</h5>
-                    <div>
-                        <p className="my-8">Scrabble Association of Ghana (SCAG) is a recognized and affiliate sporting discipline under the umbrella of National Sports Authority and Ministry of Youth and Sports. SCAG is also recognized and plays pivotal role in the activities of Ghana Olympic Committee (GOC).  
-                        <br />SCAG is therefore the only recognizable Association mandated to organize, develop and promote Scrabble in Ghana. SCAG is also a member of its world governing body World English Language Scrabble Players Association (WESPA) and also a member of its African bloc Pan-African Scrabble Association (PANASA).</p>
-                        
-                        <Link
-                            href="/about"
-                            className="inline-flex items-center gap-3 rounded-full bg-black hover:bg-siteyellow text-white hover:text-black pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group"
-                        >
-                            <span>Learn More</span>
-                            <span className="w-8 h-8 rounded-full bg-siteyellow group-hover:bg-black text-black group-hover:text-siteyellow flex items-center justify-center">
-                                <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-                            </span>
-                        </Link>
-                    </div>
-                </div> 
+            {/* Affiliation Checkmarks */}
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {AFFILIATIONS.map((item) => (
+                <span
+                  key={item}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white border border-black/10 px-3.5 py-1.5 text-xs font-semibold text-gisc-green shadow-sm"
+                >
+                  <FiCheckCircle className="w-3.5 h-3.5 text-gisc-gold-muted shrink-0" />
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
 
-                  <div className="p-6 lg:p-10 lg:mx-0 relative bg-siteyellow flex justify-center items-center z-10">
-                    <div className={`w-96 h-96 relative shadow-[rgba(0,0,0,0.5)] shadow-xl rounded-md overflow-hidden  ${styles.award_img} z-10 border-4 border-sitered border-solid `}>
-                        <Image className="rounded-md" src={require('../../assets/images/scrabble_1.png')} alt={'scrabble board'} style={{ objectFit: "cover" }} fill/>
-                    </div>
+            {/* CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/about"
+                className="inline-flex items-center gap-3 rounded-full bg-black hover:bg-siteyellow text-white hover:text-black pl-6 pr-2 py-2 font-montserrat text-sm font-bold shadow-md group"
+              >
+                <span>Learn More</span>
+                <span className="w-8 h-8 rounded-full bg-siteyellow group-hover:bg-black text-black group-hover:text-siteyellow flex items-center justify-center">
+                  <FiArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </Link>
 
-                    <div className="w-80 h-80 absolute bottom-0 left-0 bg-black">
-                        {" "}
-                    </div>
+              <Link
+                href="/about#team"
+                className="font-montserrat text-xs sm:text-sm font-bold text-gisc-green hover:text-gisc-gold-muted underline underline-offset-4"
+              >
+                Meet the Leadership →
+              </Link>
+            </div>
+          </div>
 
-                    
+          {/* Right: Sculpted Editorial Image Frame */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              {/* Main Sculpted Photo Card */}
+              <div className="relative rounded-[2.25rem] overflow-hidden border-2 border-gisc-gold/55 shadow-[0_26px_65px_rgba(13,59,34,0.18)] bg-black aspect-[4/3] sm:aspect-[5/4]">
+                <Image
+                  src={require("../../assets/images/scrabble_1.png")}
+                  alt="SCAG Scrabble Board"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  style={{ objectFit: "cover" }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+
+                {/* Top-Right Tactile SCAG Scrabble Tiles */}
+                <div className="absolute top-4 right-4 flex items-center gap-1 z-10">
+                  {SCAG_TILES.map((t) => (
+                    <span
+                      key={t.letter}
+                      className="relative w-8 h-8 rounded-lg bg-gisc-cream/95 text-gisc-green-deep border border-gisc-gold/80 shadow-md flex items-center justify-center font-montserrat font-extrabold text-xs leading-none"
+                    >
+                      {t.letter}
+                      <span className="absolute bottom-0.5 right-0.5 text-[7px] font-bold text-gisc-green/75 leading-none">
+                        {t.pts}
+                      </span>
+                    </span>
+                  ))}
                 </div>
 
+                {/* Bottom-Left Floating Heritage Badge */}
+                <div className="absolute inset-x-4 sm:inset-x-6 bottom-4 sm:bottom-6 rounded-2xl bg-gisc-green-deep/90 backdrop-blur-md border border-gisc-gold/40 p-4 sm:p-5 text-white flex items-center justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-siteyellow">
+                      Official Mandate · Ghana
+                    </p>
+                    <p className="mt-1 font-montserrat font-extrabold text-sm sm:text-base text-white">
+                      Developing Champions Since 1988
+                    </p>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <p className="font-montserrat text-2xl sm:text-3xl font-extrabold text-siteyellow leading-none">
+                      35+
+                    </p>
+                    <p className="font-mono text-[9px] uppercase tracking-widest text-white/65 mt-0.5">
+                      Years
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
-        </section>
-    )
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default About
+export default About;

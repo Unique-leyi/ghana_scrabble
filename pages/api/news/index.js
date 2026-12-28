@@ -2,8 +2,10 @@ import { ADMIN_PIN } from "../../../lib/independenceCupStore";
 import {
   NEWS_CATEGORIES,
   estimateReadTime,
+  isSafeImageSrc,
   readArticles,
   sanitizeHtml,
+  sanitizePlainText,
   slugify,
   stripHtml,
   writeArticles,
@@ -38,19 +40,19 @@ export default function handler(req, res) {
     }
 
     const body = req.body || {};
-    const title = String(body.title || "").trim();
+    const title = sanitizePlainText(body.title, 140);
     const rawHtml = sanitizeHtml(body.bodyHtml || "");
     const plainText = stripHtml(rawHtml);
 
-    if (title.length < 3) {
+    if (title.length < 5) {
       return res
         .status(400)
-        .json({ error: "Article title must be at least 3 characters." });
+        .json({ error: "Article headline must be between 5 and 140 characters." });
     }
-    if (plainText.length < 10) {
-      return res
-        .status(400)
-        .json({ error: "Please write some article content before publishing." });
+    if (plainText.length < 20) {
+      return res.status(400).json({
+        error: "Article content must be at least 20 characters before publishing.",
+      });
     }
 
     const existing = readArticles();
@@ -62,15 +64,27 @@ export default function handler(req, res) {
       counter += 1;
     }
 
+    const cleanExcerpt = sanitizePlainText(body.excerpt, 320);
     const excerpt =
-      String(body.excerpt || "").trim() ||
+      cleanExcerpt ||
       plainText.slice(0, 170) + (plainText.length > 170 ? "..." : "");
     const category = NEWS_CATEGORIES.includes(body.category)
       ? body.category
       : "Announcement";
-    const author = String(body.author || "SCAG Media Desk").trim();
-    const coverImage =
-      String(body.coverImage || "").trim() || "/images/news/scrabble_1.png";
+    const author = sanitizePlainText(body.author || "SCAG Media Desk", 60);
+    if (author.length < 2) {
+      return res
+        .status(400)
+        .json({ error: "Author / credit must be at least 2 characters." });
+    }
+    const rawCover = String(body.coverImage || "").trim();
+    if (rawCover && !isSafeImageSrc(rawCover)) {
+      return res.status(400).json({
+        error:
+          "Invalid cover image. Only JPG, PNG, WebP, GIF uploads or safe HTTPS image links are permitted.",
+      });
+    }
+    const coverImage = rawCover || "/images/news/scrabble_1.png";
     const featured = Boolean(body.featured);
 
     const newArticle = {

@@ -400,11 +400,6 @@ export default function IndependenceCupAdminPage() {
                     <span>{authLoading ? "Verifying..." : "Unlock Console"}</span>
                   </button>
                 </form>
-
-                <p className="mt-5 text-[11px] text-gisc-ink/55 text-center">
-                  Default local passcode: <code className="font-mono font-bold text-gisc-green">SCAG2027</code>{" "}
-                  (set <code className="font-mono">GISC_ADMIN_PIN</code> in production).
-                </p>
               </div>
             ) : (
               /* AUTHENTICATED ADMIN DASHBOARD */

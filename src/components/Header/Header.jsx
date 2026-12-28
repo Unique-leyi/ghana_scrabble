@@ -9,7 +9,7 @@ function Header() {
     <header className="relative">
       <TopNav />
       <section
-        className={`${styles.navbar_bg} bg-cover bg-no-repeat bg-center min-h-[82vh] lg:min-h-[88vh] flex flex-col justify-between z-[40] relative overflow-hidden`}
+        className={`${styles.navbar_bg} bg-cover bg-no-repeat bg-center min-h-[78vh] sm:min-h-[84vh] lg:min-h-[88vh] flex flex-col justify-between z-[40] relative overflow-hidden`}
       >
         {/* Layered Modern Atmospheric Scrim + Architectural Grid */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/95 z-0" />

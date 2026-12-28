@@ -12,6 +12,7 @@ import {
   FiLayers,
   FiMapPin,
   FiMenu,
+  FiUsers,
   FiX,
 } from "react-icons/fi";
 
@@ -52,36 +53,50 @@ export default function PortalNavbar({ onOpenSchedule, onOpenFlyer }) {
     };
   }, [submenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [mobileMenuOpen]);
+
   return (
     <>
       {/* Top subtle Kente woven border strip */}
       <div className="kente-ribbon h-1.5 w-full fixed top-0 left-0 z-[60]" />
 
-      <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+      <header className="fixed top-3.5 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6">
         <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Ghana Independence Scrabble Cup Navigation"
-            className="flex items-center justify-between rounded-full bg-gisc-green/95 backdrop-blur-md border border-gisc-gold/35 px-3 sm:px-5 py-2.5 shadow-[0_14px_40px_rgba(8,40,23,0.28)]"
+            className="flex items-center justify-between gap-2 rounded-full bg-gisc-green/95 backdrop-blur-md border border-gisc-gold/35 px-2.5 sm:px-5 py-2 sm:py-2.5 shadow-[0_14px_40px_rgba(8,40,23,0.28)]"
           >
             {/* Left: Scrabble Tiles + Brand Lockup */}
             <Link
               href="/independence-cup"
-              className="flex items-center gap-3 group"
+              className="flex items-center gap-2 sm:gap-3 group shrink-0"
             >
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5 sm:gap-1">
                 {SCRABBLE_TILES.map((tile, idx) => (
                   <span
                     key={idx}
-                    className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-gisc-cream text-gisc-green-deep border border-gisc-gold/70 shadow-sm flex items-center justify-center font-montserrat font-extrabold text-xs sm:text-sm leading-none"
+                    className="relative w-6 h-6 sm:w-8 sm:h-8 rounded-md bg-gisc-cream text-gisc-green-deep border border-gisc-gold/70 shadow-sm flex items-center justify-center font-montserrat font-extrabold text-[11px] sm:text-sm leading-none"
                   >
                     {tile.letter}
-                    <span className="absolute bottom-0.5 right-0.5 text-[7px] font-bold text-gisc-green/80 leading-none">
+                    <span className="absolute bottom-0.5 right-0.5 text-[6px] sm:text-[7px] font-bold text-gisc-green/80 leading-none">
                       {tile.points}
                     </span>
                   </span>
                 ))}
               </div>
-              <div className="hidden sm:flex flex-col leading-tight">
+              <div className="hidden md:flex flex-col leading-tight">
                 <div className="flex items-center gap-1.5">
                   <span className="font-montserrat text-xs font-extrabold tracking-wider text-gisc-cream uppercase">
                     SCAG
@@ -124,14 +139,15 @@ export default function PortalNavbar({ onOpenSchedule, onOpenFlyer }) {
                   <span>Tournament</span>
                   <FiChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      submenuOpen ? "rotate-180 text-gisc-gold-bright" : "opacity-80"
+                      submenuOpen
+                        ? "rotate-180 text-gisc-gold-bright"
+                        : "opacity-80"
                     }`}
                   />
                 </button>
 
                 {submenuOpen && (
                   <div className="absolute left-1/2 -translate-x-1/2 mt-4 w-[460px] rounded-3xl bg-gisc-green-deep border border-gisc-gold/45 shadow-[0_28px_70px_rgba(8,40,23,0.65)] overflow-hidden text-gisc-cream z-[70]">
-                    {/* Subtle Kente top hairline */}
                     <div className="kente-ribbon h-1 w-full" />
 
                     <div className="p-4">
@@ -254,7 +270,7 @@ export default function PortalNavbar({ onOpenSchedule, onOpenFlyer }) {
                             className="group flex items-start gap-3 rounded-2xl p-3 hover:bg-white/[0.08] border border-transparent hover:border-gisc-gold/25"
                           >
                             <div className="w-9 h-9 rounded-xl bg-gisc-gold-bright/15 text-gisc-gold-bright group-hover:bg-gisc-gold-bright group-hover:text-gisc-green-deep flex items-center justify-center shrink-0">
-                              <FiImage className="w-4 h-4" />
+                              <FiUsers className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
                               <p className="font-montserrat text-xs font-bold text-gisc-cream group-hover:text-gisc-gold-bright">
@@ -269,7 +285,6 @@ export default function PortalNavbar({ onOpenSchedule, onOpenFlyer }) {
                       </div>
                     </div>
 
-                    {/* Modern Submenu Footer Strip */}
                     <div className="bg-black/25 border-t border-white/10 px-5 py-3 flex items-center justify-between text-[11px]">
                       <span className="inline-flex items-center gap-1.5 text-gisc-cream/70">
                         <FiMapPin className="w-3.5 h-3.5 text-gisc-gold-bright" />
@@ -307,80 +322,195 @@ export default function PortalNavbar({ onOpenSchedule, onOpenFlyer }) {
               </Link>
             </div>
 
-            {/* Right: Primary Pill CTA + Mobile Menu Toggle */}
-            <div className="flex items-center gap-2">
+            {/* Right: Primary Pill CTA + Mobile Drawer Trigger */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <Link
                 href="/independence-cup/register"
-                className={`inline-flex items-center gap-2.5 rounded-full border pl-4 pr-1.5 py-1.5 text-xs sm:text-sm font-semibold group ${
+                className={`inline-flex items-center gap-2 rounded-full border pl-3 sm:pl-4 pr-1 sm:pr-1.5 py-1 sm:py-1.5 text-[11px] sm:text-sm font-semibold group ${
                   isRegister
                     ? "bg-gisc-gold-bright text-gisc-green-deep border-gisc-gold-bright"
                     : "bg-gisc-green-deep hover:bg-gisc-gold-bright hover:text-gisc-green-deep border-gisc-gold/50 text-gisc-cream"
                 }`}
               >
                 <span
-                  className={`w-2 h-2 rounded-full animate-pulse ${
+                  className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full animate-pulse shrink-0 ${
                     isRegister
                       ? "bg-gisc-green-deep"
                       : "bg-gisc-gold-bright group-hover:bg-gisc-green-deep"
                   }`}
                 />
-                <span>Register · $200</span>
-                <span className="w-7 h-7 rounded-full bg-gisc-cream text-gisc-green-deep flex items-center justify-center">
-                  <FiArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                <span className="sm:hidden whitespace-nowrap">Register</span>
+                <span className="hidden sm:inline whitespace-nowrap">
+                  Register · $200
+                </span>
+                <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gisc-cream text-gisc-green-deep flex items-center justify-center shrink-0">
+                  <FiArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
 
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle navigation menu"
-                className="lg:hidden w-9 h-9 rounded-full bg-white/10 text-gisc-cream flex items-center justify-center"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileMenuOpen}
+                className="lg:hidden w-10 h-10 rounded-full bg-white/10 hover:bg-gisc-gold-bright hover:text-gisc-green-deep text-gisc-cream flex items-center justify-center shrink-0"
               >
-                {mobileMenuOpen ? (
-                  <FiX className="w-5 h-5" />
-                ) : (
-                  <FiMenu className="w-5 h-5" />
-                )}
+                <FiMenu className="w-5 h-5" />
               </button>
             </div>
           </nav>
+        </div>
+      </header>
 
-          {/* Mobile Dropdown Menu (No Admin Link) */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden mt-2 rounded-3xl bg-gisc-green-deep border border-gisc-gold/40 p-4 text-gisc-cream shadow-2xl space-y-1.5">
-              <Link
-                href="/independence-cup"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10"
+      {/* Smooth Slide-Over Mobile Drawer (Independence Cup Portal) */}
+      <div
+        className={`lg:hidden fixed inset-0 z-[9998] flex justify-end ${
+          mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        role="dialog"
+        aria-modal={mobileMenuOpen}
+        aria-hidden={!mobileMenuOpen}
+        aria-label="Tournament mobile navigation"
+      >
+        {/* Smooth Backdrop */}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          style={{ transition: "opacity 300ms ease-out" }}
+          className={`fixed inset-0 bg-gisc-green-deep/80 backdrop-blur-sm ${
+            mobileMenuOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+          }`}
+        />
+
+        {/* Drawer Panel */}
+        <aside
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            transition: "transform 340ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transform: mobileMenuOpen ? "translateX(0%)" : "translateX(100%)",
+          }}
+          className="relative z-10 w-[86vw] max-w-[340px] h-full bg-gisc-green-deep text-gisc-cream border-l border-gisc-gold/35 shadow-[-20px_0_60px_rgba(8,40,23,0.6)] flex flex-col"
+        >
+          <div className="kente-ribbon h-1.5 w-full shrink-0" />
+
+          {/* Drawer Header */}
+          <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+            <div>
+              <div className="flex items-center gap-1.5">
+                <span className="font-montserrat text-xs font-extrabold uppercase tracking-wider text-gisc-cream">
+                  SCAG
+                </span>
+                <span className="rounded bg-gisc-red px-1.5 py-0.5 font-montserrat text-[9px] font-extrabold uppercase tracking-wider text-white">
+                  Ghana @ 70
+                </span>
+              </div>
+              <p className="text-[11px] text-gisc-cream/70 mt-0.5">
+                Independence Cup 2027
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-gisc-gold-bright hover:text-gisc-green-deep text-gisc-cream flex items-center justify-center"
+            >
+              <FiX className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Drawer Links */}
+          <div className="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+            <Link
+              href="/independence-cup"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-4 py-3 rounded-2xl font-montserrat text-sm font-bold ${
+                isHome
+                  ? "bg-gisc-gold-bright text-gisc-green-deep"
+                  : "text-gisc-cream/90 hover:bg-white/10"
+              }`}
+            >
+              <span>Tournament Overview</span>
+              <FiArrowRight className="w-4 h-4" />
+            </Link>
+
+            <Link
+              href="/independence-cup#divisions"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between px-4 py-3 rounded-2xl font-montserrat text-sm font-bold text-gisc-cream/90 hover:bg-white/10"
+            >
+              <span>Division Hub (A, B &amp; C)</span>
+              <FiLayers className="w-4 h-4 text-gisc-gold-bright" />
+            </Link>
+
+            <Link
+              href="/independence-cup/participants"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between px-4 py-3 rounded-2xl font-montserrat text-sm font-bold ${
+                isParticipants
+                  ? "bg-gisc-gold-bright text-gisc-green-deep"
+                  : "text-gisc-cream/90 hover:bg-white/10"
+              }`}
+            >
+              <span>Registered Participants</span>
+              <FiUsers className="w-4 h-4" />
+            </Link>
+
+            {onOpenSchedule && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenSchedule();
+                }}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl font-montserrat text-sm font-bold text-gisc-cream/90 hover:bg-white/10 text-left"
               >
-                Tournament Overview
-              </Link>
-              <Link
-                href="/independence-cup/register"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10"
+                <span>Event Schedule &amp; Countdown</span>
+                <FiCalendar className="w-4 h-4 text-gisc-gold-bright" />
+              </button>
+            )}
+
+            {onOpenFlyer && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenFlyer();
+                }}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-2xl font-montserrat text-sm font-bold text-gisc-cream/90 hover:bg-white/10 text-left"
               >
-                Player Registration ($200)
-              </Link>
-              <Link
-                href="/independence-cup/participants"
-                onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-white/10"
-              >
-                Registered Participants
-              </Link>
+                <span>Official Tournament Flyer</span>
+                <FiImage className="w-4 h-4 text-gisc-gold-bright" />
+              </button>
+            )}
+
+            <div className="pt-3 mt-3 border-t border-white/10">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-gisc-gold-bright hover:bg-white/10 border-t border-white/10 mt-2 pt-3"
+                className="flex items-center gap-2 px-4 py-3 rounded-2xl font-montserrat text-xs font-bold text-gisc-gold-bright hover:bg-white/10"
               >
                 <FiArrowLeft className="w-4 h-4" />
                 <span>Back to SCAG Main Site</span>
               </Link>
             </div>
-          )}
-        </div>
-      </header>
+          </div>
+
+          {/* Drawer Footer CTA */}
+          <div className="p-4 border-t border-white/10 bg-black/20">
+            <Link
+              href="/independence-cup/register"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-between rounded-full bg-gisc-gold-bright hover:bg-gisc-gold text-gisc-green-deep pl-5 pr-2 py-2.5 font-montserrat text-sm font-bold shadow-lg"
+            >
+              <span>Register Now · $200</span>
+              <span className="w-8 h-8 rounded-full bg-gisc-green-deep text-gisc-cream flex items-center justify-center">
+                <FiArrowRight className="w-4 h-4" />
+              </span>
+            </Link>
+          </div>
+        </aside>
+      </div>
     </>
   );
 }

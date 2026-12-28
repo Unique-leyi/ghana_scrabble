@@ -56,6 +56,27 @@ export default function handler(req, res) {
     const wespaId = String(body.wespaId || "").trim();
     const notes = String(body.notes || "").trim();
 
+    if (!isAuthorizedAdmin(req) && (rating === null || rating < 0 || rating > 3000)) {
+      return res.status(400).json({
+        error: "A valid WESPA / PANASA rating (0–3000) is required.",
+      });
+    }
+
+    if (rating !== null) {
+      const expectedDivision =
+        rating >= 1800
+          ? "Division A (1800 upward)"
+          : rating >= 1600
+          ? "Division B (1600–1799)"
+          : "Division C (1599 downward)";
+
+      if (!isAuthorizedAdmin(req) && division !== expectedDivision) {
+        return res.status(400).json({
+          error: `Rating ${rating} belongs to ${expectedDivision}. Please change your rating number to select another division.`,
+        });
+      }
+    }
+
     if (fullName.length < 2) {
       return res.status(400).json({
         error: "Please provide a valid full name.",

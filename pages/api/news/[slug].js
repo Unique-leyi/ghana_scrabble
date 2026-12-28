@@ -2,8 +2,10 @@ import { ADMIN_PIN } from "../../../lib/independenceCupStore";
 import {
   NEWS_CATEGORIES,
   estimateReadTime,
+  isSafeImageSrc,
   readArticles,
   sanitizeHtml,
+  sanitizePlainText,
   stripHtml,
   writeArticles,
 } from "../../../lib/newsStore";
@@ -55,15 +57,47 @@ export default function handler(req, res) {
         : current.bodyHtml;
     const plain = stripHtml(bodyHtml);
 
+    if (
+      body.coverImage !== undefined &&
+      String(body.coverImage).trim() !== "" &&
+      !isSafeImageSrc(body.coverImage)
+    ) {
+      return res.status(400).json({
+        error:
+          "Invalid cover image. Only JPG, PNG, WebP, GIF uploads or safe HTTPS image links are permitted.",
+      });
+    }
+
+    const cleanTitle =
+      body.title !== undefined
+        ? sanitizePlainText(body.title, 140)
+        : current.title;
+    if (cleanTitle.length < 5) {
+      return res
+        .status(400)
+        .json({ error: "Article headline must be between 5 and 140 characters." });
+    }
+    if (plain.length < 20) {
+      return res
+        .status(400)
+        .json({ error: "Article content must be at least 20 characters." });
+    }
+    const cleanAuthor =
+      body.author !== undefined
+        ? sanitizePlainText(body.author, 60)
+        : current.author;
+    if (cleanAuthor.length < 2) {
+      return res
+        .status(400)
+        .json({ error: "Author / credit must be at least 2 characters." });
+    }
+
     const updated = {
       ...current,
-      title:
-        body.title !== undefined
-          ? String(body.title).trim() || current.title
-          : current.title,
+      title: cleanTitle,
       excerpt:
         body.excerpt !== undefined
-          ? String(body.excerpt).trim() || plain.slice(0, 170)
+          ? sanitizePlainText(body.excerpt, 320) || plain.slice(0, 170)
           : current.excerpt,
       bodyHtml,
       coverImage:
@@ -74,10 +108,7 @@ export default function handler(req, res) {
         body.category !== undefined && NEWS_CATEGORIES.includes(body.category)
           ? body.category
           : current.category,
-      author:
-        body.author !== undefined
-          ? String(body.author).trim() || current.author
-          : current.author,
+      author: cleanAuthor,
       featured:
         body.featured !== undefined ? Boolean(body.featured) : current.featured,
       readTime: estimateReadTime(bodyHtml),
