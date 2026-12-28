@@ -16,6 +16,13 @@ import {
 } from "react-icons/fi";
 import PortalNavbar from "../../src/components/IndependenceCup/PortalNavbar";
 import PortalFooter from "../../src/components/IndependenceCup/PortalFooter";
+import {
+  deleteIndependenceParticipant,
+  fetchIndependenceParticipants,
+  registerIndependenceParticipant,
+  updateIndependenceParticipant,
+  verifyPinWithBackend,
+} from "../../lib/backendClient";
 
 const DIVISIONS = [
   "Division A (1800 upward)",
@@ -67,10 +74,7 @@ export default function IndependenceCupAdminPage() {
     if (!activePin) return;
     setLoading(true);
     try {
-      const res = await fetch("/api/independence-cup/participants", {
-        headers: { "x-admin-pin": activePin },
-      });
-      const data = await res.json();
+      const data = await fetchIndependenceParticipants(activePin);
       setParticipants(Array.isArray(data.participants) ? data.participants : []);
       if (data.counts) setCounts(data.counts);
     } finally {
@@ -93,14 +97,9 @@ export default function IndependenceCupAdminPage() {
     setAuthError("");
     setAuthLoading(true);
     try {
-      const res = await fetch("/api/independence-cup/admin-auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.authenticated) {
-        throw new Error(data.error || "Invalid passcode.");
+      const result = await verifyPinWithBackend(pin);
+      if (!result.ok) {
+        throw new Error(result.data?.error || "Invalid passcode.");
       }
       setAuthPin(pin.trim());
       try {
@@ -131,17 +130,15 @@ export default function IndependenceCupAdminPage() {
   const handleToggleStatus = async (participant) => {
     const nextStatus =
       participant.status === "Confirmed" ? "Pending" : "Confirmed";
-    const res = await fetch("/api/independence-cup/participants", {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-pin": authPin,
-      },
-      body: JSON.stringify({ id: participant.id, status: nextStatus }),
-    });
-    if (res.ok) {
+    try {
+      await updateIndependenceParticipant(
+        { id: participant.id, status: nextStatus },
+        authPin
+      );
       await fetchRoster(authPin);
       flash(`${participant.fullName} marked as ${nextStatus}.`);
+    } catch (err) {
+      alert(err.message);
     }
   };
 
@@ -150,18 +147,12 @@ export default function IndependenceCupAdminPage() {
       `Remove ${participant.fullName} (${participant.passId}) from the tournament roster?`
     );
     if (!confirmed) return;
-    const res = await fetch(
-      `/api/independence-cup/participants?id=${encodeURIComponent(
-        participant.id
-      )}`,
-      {
-        method: "DELETE",
-        headers: { "x-admin-pin": authPin },
-      }
-    );
-    if (res.ok) {
+    try {
+      await deleteIndependenceParticipant(participant.id, authPin);
       await fetchRoster(authPin);
       flash(`${participant.fullName} removed from roster.`);
+    } catch (err) {
+      alert(err.message);
     }
   };
 
@@ -193,18 +184,10 @@ export default function IndependenceCupAdminPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      const method = editorMode === "add" ? "POST" : "PATCH";
-      const res = await fetch("/api/independence-cup/participants", {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-pin": authPin,
-        },
-        body: JSON.stringify(formState),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Could not save player.");
+      if (editorMode === "add") {
+        await registerIndependenceParticipant(formState, authPin);
+      } else {
+        await updateIndependenceParticipant(formState, authPin);
       }
       setEditorOpen(false);
       await fetchRoster(authPin);

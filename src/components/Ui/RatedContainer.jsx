@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   FiArrowRight,
@@ -9,6 +9,7 @@ import {
 } from "react-icons/fi";
 import { HiStar } from "react-icons/hi2";
 import { ratingData } from "../../../pages/api/ratingData";
+import { fetchRatingsFromBackend } from "../../../lib/backendClient";
 
 function getDivisionForRating(rating) {
   const num = Number(rating) || 0;
@@ -36,21 +37,38 @@ function getDivisionForRating(rating) {
   };
 }
 
-function RatedContainer() {
+function RatedContainer({ initialRatings = null }) {
+  const [liveRatings, setLiveRatings] = useState(
+    Array.isArray(initialRatings) && initialRatings.length > 0
+      ? initialRatings
+      : ratingData
+  );
   const [divisionFilter, setDivisionFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("rating_desc");
   const [visibleCount, setVisibleCount] = useState(15);
 
+  useEffect(() => {
+    let active = true;
+    fetchRatingsFromBackend().then((res) => {
+      if (active && res && Array.isArray(res.ratings) && res.ratings.length > 0) {
+        setLiveRatings(res.ratings);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const rankedAll = useMemo(() => {
-    return [...ratingData]
+    return [...liveRatings]
       .sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0))
       .map((player, idx) => ({
         ...player,
         rank: idx + 1,
         divInfo: getDivisionForRating(player.rating),
       }));
-  }, []);
+  }, [liveRatings]);
 
   const topThree = rankedAll.slice(0, 3);
 

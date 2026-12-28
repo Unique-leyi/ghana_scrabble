@@ -2,6 +2,7 @@ import Head from "next/head";
 import Navbar from "../../src/components/Header/Navbar";
 import NewsPage from "../../src/components/Ui/NewsPage";
 import { readArticles } from "../../lib/newsStore";
+import { fetchArticleBySlugFromBackend } from "../../lib/backendClient";
 
 export default function PostDetailPage({ article, related }) {
   return (
@@ -27,12 +28,23 @@ export default function PostDetailPage({ article, related }) {
 }
 
 export async function getServerSideProps({ params }) {
+  const slug = String(params.postId || "");
+  const fromBackend = await fetchArticleBySlugFromBackend(slug);
+
+  if (fromBackend && fromBackend.article) {
+    return {
+      props: {
+        article: fromBackend.article,
+        related: fromBackend.related || [],
+      },
+    };
+  }
+
   const articles = readArticles().sort(
     (a, b) =>
       new Date(b.publishedAt || 0).getTime() -
       new Date(a.publishedAt || 0).getTime()
   );
-  const slug = String(params.postId || "");
   const article =
     articles.find((a) => a.slug === slug || String(a.id) === slug) || null;
   const related = article

@@ -11,6 +11,7 @@ import {
 } from "react-icons/fi";
 import PortalNavbar from "../../src/components/IndependenceCup/PortalNavbar";
 import PortalFooter from "../../src/components/IndependenceCup/PortalFooter";
+import { fetchIndependenceParticipants } from "../../lib/backendClient";
 
 const DIVISION_BADGE_MAP = {
   "Division A (1800 upward)": {
@@ -42,8 +43,7 @@ export default function IndependenceCupParticipantsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/independence-cup/participants")
-      .then((res) => res.json())
+    fetchIndependenceParticipants()
       .then((data) => {
         if (!active) return;
         setParticipants(Array.isArray(data.participants) ? data.participants : []);

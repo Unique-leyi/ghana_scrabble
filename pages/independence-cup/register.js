@@ -20,6 +20,7 @@ import { HiStar } from "react-icons/hi2";
 import PortalNavbar from "../../src/components/IndependenceCup/PortalNavbar";
 import PortalFooter from "../../src/components/IndependenceCup/PortalFooter";
 import PaymentInstructionsModal from "../../src/components/IndependenceCup/PaymentInstructionsModal";
+import { registerIndependenceParticipant } from "../../lib/backendClient";
 
 const STEPS = [
   { id: 1, num: "01", label: "Player Identity" },
@@ -199,26 +200,18 @@ export default function IndependenceCupRegisterPage() {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/independence-cup/participants", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          country: country.trim(),
-          club: club.trim(),
-          gender,
-          rating: rating.trim(),
-          wespaId: wespaId.trim(),
-          division,
-          notes: notes.trim(),
-        }),
+      const data = await registerIndependenceParticipant({
+        fullName: fullName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+        country: country.trim(),
+        club: club.trim(),
+        gender,
+        rating: rating.trim(),
+        wespaId: wespaId.trim(),
+        division,
+        notes: notes.trim(),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Could not complete registration.");
-      }
       setRegistered(data.participant);
       setPaymentModalOpen(true);
       window.scrollTo({ top: 0, behavior: "smooth" });

@@ -1,8 +1,9 @@
 import Head from "next/head";
 import Navbar from "../src/components/Header/Navbar";
 import RatedContainer from "../src/components/Ui/RatedContainer";
+import { fetchRatingsFromBackend } from "../lib/backendClient";
 
-export default function RatingsPage() {
+export default function RatingsPage({ initialRatings }) {
   return (
     <>
       <Head>
@@ -13,7 +14,16 @@ export default function RatingsPage() {
         />
       </Head>
       <Navbar styleName="inner_menu" />
-      <RatedContainer />
+      <RatedContainer initialRatings={initialRatings} />
     </>
   );
+}
+
+export async function getServerSideProps() {
+  const fromBackend = await fetchRatingsFromBackend();
+  return {
+    props: {
+      initialRatings: fromBackend ? fromBackend.ratings : null,
+    },
+  };
 }

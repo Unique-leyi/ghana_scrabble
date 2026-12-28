@@ -20,6 +20,13 @@ import {
 } from "react-icons/fi";
 import Navbar from "../../src/components/Header/Navbar";
 import WysiwygEditor from "../../src/components/News/WysiwygEditor";
+import {
+  deleteArticleWithBackend,
+  fetchArticlesFromBackend,
+  saveArticleWithBackend,
+  uploadImageWithBackend,
+  verifyPinWithBackend,
+} from "../../lib/backendClient";
 
 const CATEGORIES = [
   "Championship",
@@ -165,6 +172,11 @@ export default function NewsStudioPage() {
     !fieldErrors.bodyHtml;
 
   const fetchArticles = useCallback(async () => {
+    const fromBackend = await fetchArticlesFromBackend();
+    if (fromBackend && Array.isArray(fromBackend.articles)) {
+      setArticles(fromBackend.articles);
+      return;
+    }
     const res = await fetch("/api/news");
     const data = await res.json();
     if (Array.isArray(data.articles)) {
@@ -187,14 +199,9 @@ export default function NewsStudioPage() {
     setAuthError("");
     setAuthLoading(true);
     try {
-      const res = await fetch("/api/independence-cup/admin-auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.authenticated) {
-        throw new Error(data.error || "Invalid passcode.");
+      const result = await verifyPinWithBackend(pin);
+      if (!result.ok) {
+        throw new Error(result.data?.error || "Invalid passcode.");
       }
       setAuthPin(pin.trim());
       try {
@@ -209,7 +216,7 @@ export default function NewsStudioPage() {
     }
   };
 
-  const handleCoverFile = (file) => {
+  const handleCoverFile = async (file) => {
     setCoverError("");
     if (!file) return;
     if (!ALLOWED_TYPES.includes(file.type)) {
@@ -220,6 +227,16 @@ export default function NewsStudioPage() {
     }
     if (file.size > MAX_COVER_BYTES) {
       setCoverError("Cover image exceeds the 5MB file size limit.");
+      return;
+    }
+    try {
+      const uploaded = await uploadImageWithBackend(file, authPin);
+      if (uploaded && uploaded.url) {
+        setEditing((prev) => ({ ...prev, coverImage: uploaded.url }));
+        return;
+      }
+    } catch (err) {
+      setCoverError(err.message);
       return;
     }
     const reader = new FileReader();
@@ -260,23 +277,7 @@ export default function NewsStudioPage() {
     setSaving(true);
     try {
       const isEdit = Boolean(editing.slug);
-      const url = isEdit
-        ? `/api/news/${encodeURIComponent(editing.slug)}`
-        : "/api/news";
-      const method = isEdit ? "PATCH" : "POST";
-
-      const res = await fetch(url, {
-        method,
-        headers: {
-          "Content-Type": "application/json",
-          "x-admin-pin": authPin,
-        },
-        body: JSON.stringify(editing),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Could not save article.");
-      }
+      const data = await saveArticleWithBackend(editing, authPin);
       await fetchArticles();
       setFeedback(
         isEdit
@@ -297,17 +298,15 @@ export default function NewsStudioPage() {
 
   const handleDelete = async (article) => {
     if (!window.confirm(`Delete "${article.title}" permanently?`)) return;
-    const res = await fetch(
-      `/api/news/${encodeURIComponent(article.slug)}`,
-      {
-        method: "DELETE",
-        headers: { "x-admin-pin": authPin },
+    try {
+      const res = await deleteArticleWithBackend(article.slug, authPin);
+      if (res.ok) {
+        await fetchArticles();
+        if (editing.slug === article.slug) setEditing(EMPTY_ARTICLE);
+        setFeedback(`Deleted "${article.title}".`);
       }
-    );
-    if (res.ok) {
-      await fetchArticles();
-      if (editing.slug === article.slug) setEditing(EMPTY_ARTICLE);
-      setFeedback(`Deleted "${article.title}".`);
+    } catch (err) {
+      setError(err.message);
     }
   };
 

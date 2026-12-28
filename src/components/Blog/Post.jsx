@@ -36,10 +36,16 @@ function Post({
   variant = "card", // "card" | "poster" | "compact"
 }) {
   const href = `/posts/${slug || id}`;
+  const fallbackImg = "/images/news/scrabble_1.png";
   const imgSrc =
     typeof coverImage === "string" && coverImage
       ? coverImage
-      : "/images/news/scrabble_1.png";
+      : fallbackImg;
+  const handleImgError = (e) => {
+    if (e.currentTarget.dataset.fallbackApplied) return;
+    e.currentTarget.dataset.fallbackApplied = "1";
+    e.currentTarget.src = fallbackImg;
+  };
   const summary =
     excerpt ||
     (typeof content === "string" ? content.slice(0, 120) + "..." : "");
@@ -58,6 +64,7 @@ function Post({
         <img
           src={imgSrc}
           alt={title || "SCAG News"}
+          onError={handleImgError}
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/20" />
@@ -122,6 +129,7 @@ function Post({
           <img
             src={imgSrc}
             alt={title || "SCAG News"}
+            onError={handleImgError}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           <div className="absolute top-2.5 left-2.5 w-9 h-9 rounded-lg bg-gisc-cream/95 text-gisc-green-deep border border-gisc-gold/80 shadow flex flex-col items-center justify-center leading-none">
@@ -179,6 +187,7 @@ function Post({
           <img
             src={imgSrc}
             alt={title || "SCAG News"}
+            onError={handleImgError}
             className="w-full h-full object-cover group-hover:scale-[1.07] transition-transform duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />

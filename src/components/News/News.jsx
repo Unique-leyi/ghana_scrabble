@@ -3,20 +3,27 @@ import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
 import { HiStar } from "react-icons/hi2";
 import Post from "../Blog/Post";
+import { fetchArticlesFromBackend } from "../../../lib/backendClient";
 
 function News() {
   const [articles, setArticles] = useState([]);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/news")
-      .then((res) => res.json())
-      .then((data) => {
+    (async () => {
+      const fromBackend = await fetchArticlesFromBackend({ limit: 3 });
+      if (active && fromBackend && fromBackend.articles.length > 0) {
+        setArticles(fromBackend.articles.slice(0, 3));
+        return;
+      }
+      try {
+        const res = await fetch("/api/news");
+        const data = await res.json();
         if (active && Array.isArray(data.articles)) {
           setArticles(data.articles.slice(0, 3));
         }
-      })
-      .catch(() => {});
+      } catch {}
+    })();
     return () => {
       active = false;
     };

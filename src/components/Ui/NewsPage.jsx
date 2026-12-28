@@ -119,6 +119,11 @@ function NewsPage({ article, related = [] }) {
           <img
             src={article.coverImage || "/images/news/scrabble_1.png"}
             alt={article.title}
+            onError={(e) => {
+              if (e.currentTarget.dataset.fallbackApplied) return;
+              e.currentTarget.dataset.fallbackApplied = "1";
+              e.currentTarget.src = "/images/news/scrabble_1.png";
+            }}
             className="w-full h-full object-cover"
           />
         </div>

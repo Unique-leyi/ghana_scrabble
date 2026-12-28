@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { HiStar } from "react-icons/hi2";
 import Post from "./Post";
+import { fetchArticlesFromBackend } from "../../../lib/backendClient";
 
 function Blog({ initialArticles = [] }) {
   const [articles, setArticles] = useState(initialArticles);
@@ -9,14 +10,24 @@ function Blog({ initialArticles = [] }) {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
-    fetch("/api/news")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data.articles)) {
+    let active = true;
+    (async () => {
+      const fromBackend = await fetchArticlesFromBackend();
+      if (active && fromBackend && fromBackend.articles.length > 0) {
+        setArticles(fromBackend.articles);
+        return;
+      }
+      try {
+        const res = await fetch("/api/news");
+        const data = await res.json();
+        if (active && Array.isArray(data.articles)) {
           setArticles(data.articles);
         }
-      })
-      .catch(() => {});
+      } catch {}
+    })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const categories = useMemo(() => {
