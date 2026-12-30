@@ -1,7 +1,10 @@
 import React, { useState } from "react";
-import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import SeoHead, {
+  SITE_URL,
+  buildBreadcrumbSchema,
+} from "../src/components/SEO/SeoHead";
 import {
   FiArrowRight,
   FiArrowUpRight,
@@ -123,15 +126,59 @@ export default function IndependenceCupPage() {
 
   return (
     <>
-      <Head>
-        <title>
-          Ghana Independence Scrabble Cup 2027 | Ghana @ 70 Official Tournament Portal
-        </title>
-        <meta
-          name="description"
-          content="Ghana Independence Scrabble Cup 2027 (Ghana @ 70) — 18–21st March, 2027 at Wan Shi Gardens, Accra. $5,000 Star Prize, $200 Registration, WESPA/PANASA Rated across Divisions A, B & C."
-        />
-      </Head>
+      <SeoHead
+        title="Ghana Independence Scrabble Cup 2027 (Ghana @ 70) | Official Tournament Portal"
+        description="Ghana Independence Scrabble Cup 2027 (Ghana @ 70) — 18–21st March, 2027 at Wan Shi Gardens, Accra. $5,000 Star Prize, $200 Registration, WESPA & PANASA Rated across Division A (1800+), Division B (1600–1799), and Division C (1599 downward)."
+        path="/independence-cup"
+        image="/images/independence-cup-flyer.jpg"
+        imageAlt="Ghana Independence Scrabble Cup 2027 Official Flyer — Ghana @ 70"
+        keywords="Ghana Independence Scrabble Cup 2027, Ghana @ 70 Scrabble, Wan Shi Gardens Accra Scrabble, WESPA rated tournament Ghana, PANASA tournament 2027, $5000 Scrabble Star Prize"
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "SportsEvent",
+            name: "Ghana Independence Scrabble Cup 2027 (Ghana @ 70)",
+            description:
+              "International WESPA & PANASA rated Scrabble championship celebrating Ghana @ 70 at Wan Shi Gardens, Accra, featuring a $5,000 Star Prize across Divisions A, B, and C.",
+            startDate: "2027-03-18T09:00:00+00:00",
+            endDate: "2027-03-21T19:00:00+00:00",
+            eventAttendanceMode:
+              "https://schema.org/OfflineEventAttendanceMode",
+            eventStatus: "https://schema.org/EventScheduled",
+            image: [
+              `${SITE_URL}/images/independence-cup-flyer.jpg`,
+              `${SITE_URL}/images/independence-cup-hero.jpg`,
+            ],
+            location: {
+              "@type": "Place",
+              name: "Wan Shi Gardens",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Accra",
+                addressRegion: "Greater Accra",
+                addressCountry: "GH",
+              },
+            },
+            organizer: {
+              "@type": "SportsOrganization",
+              name: "Scrabble Association of Ghana (SCAG)",
+              url: SITE_URL,
+            },
+            offers: {
+              "@type": "Offer",
+              name: "Tournament Player Registration",
+              price: "200",
+              priceCurrency: "USD",
+              availability: "https://schema.org/InStock",
+              url: `${SITE_URL}/independence-cup/register`,
+            },
+          },
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Ghana Independence Scrabble Cup 2027", path: "/independence-cup" },
+          ]),
+        ]}
+      />
 
       <div className="min-h-screen bg-gisc-cream text-gisc-ink font-inter selection:bg-gisc-gold-bright selection:text-gisc-green-deep">
         <PortalNavbar

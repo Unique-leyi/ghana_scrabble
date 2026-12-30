@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Head from "next/head";
 import Link from "next/link";
+import SeoHead from "../../src/components/SEO/SeoHead";
 import {
   FiCheck,
   FiChevronRight,
@@ -266,11 +266,12 @@ export default function IndependenceCupAdminPage() {
 
   return (
     <>
-      <Head>
-        <title>
-          Director Admin Console | Ghana Independence Scrabble Cup 2027
-        </title>
-      </Head>
+      <SeoHead
+        title="Director Admin Console | Ghana Independence Scrabble Cup 2027"
+        description="Private Tournament Director administration console."
+        path="/independence-cup/admin"
+        noIndex={true}
+      />
 
       <div className="min-h-screen bg-gisc-cream text-gisc-ink font-inter">
         <PortalNavbar />

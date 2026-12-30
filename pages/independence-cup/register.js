@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import SeoHead, {
+  buildBreadcrumbSchema,
+} from "../../src/components/SEO/SeoHead";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -231,15 +233,19 @@ export default function IndependenceCupRegisterPage() {
 
   return (
     <>
-      <Head>
-        <title>
-          Player Registration | Ghana Independence Scrabble Cup 2027
-        </title>
-        <meta
-          name="description"
-          content="Register for the Ghana Independence Scrabble Cup 2027 (Ghana @ 70) — 18–21st March, 2027 at Wan Shi Gardens, Accra. $200 Registration, WESPA / PANASA Rated."
-        />
-      </Head>
+      <SeoHead
+        title="Register for Ghana Independence Scrabble Cup 2027 | Official Player Entry ($200)"
+        description="Complete your online registration for the Ghana Independence Scrabble Cup 2027 (18–21st March, 2027 at Wan Shi Gardens, Accra). WESPA & PANASA rated across Divisions A, B & C."
+        path="/independence-cup/register"
+        image="/images/independence-cup-flyer.jpg"
+        imageAlt="Ghana Independence Scrabble Cup 2027 Registration"
+        keywords="Register Ghana Independence Scrabble Cup 2027, Ghana @ 70 Scrabble entry, SCAG tournament registration, WESPA PANASA Accra 2027"
+        jsonLd={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Independence Cup 2027", path: "/independence-cup" },
+          { name: "Player Registration", path: "/independence-cup/register" },
+        ])}
+      />
 
       <div className="min-h-screen bg-gisc-cream text-gisc-ink font-inter selection:bg-gisc-gold-bright selection:text-gisc-green-deep">
         <PortalNavbar />

@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Head from "next/head";
 import Link from "next/link";
+import SeoHead, {
+  buildBreadcrumbSchema,
+} from "../../src/components/SEO/SeoHead";
 import {
   FiArrowRight,
   FiAward,
@@ -117,15 +119,19 @@ export default function IndependenceCupParticipantsPage() {
 
   return (
     <>
-      <Head>
-        <title>
-          Registered Participants | Ghana Independence Scrabble Cup 2027
-        </title>
-        <meta
-          name="description"
-          content="Live competitor roster for the Ghana Independence Scrabble Cup 2027 (Ghana @ 70) across Division A, Division B, and Division C."
-        />
-      </Head>
+      <SeoHead
+        title="Registered Participants Roster | Ghana Independence Scrabble Cup 2027"
+        description="View the live registered player roster for the Ghana Independence Scrabble Cup 2027 (Ghana @ 70) across Division A (1800+), Division B (1600–1799), and Division C (1599 downward)."
+        path="/independence-cup/participants"
+        image="/images/independence-cup-flyer.jpg"
+        imageAlt="Ghana Independence Scrabble Cup 2027 Participants Roster"
+        keywords="Ghana Independence Scrabble Cup participants, Ghana @ 70 Scrabble players, Accra 2027 Scrabble roster"
+        jsonLd={buildBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Independence Cup 2027", path: "/independence-cup" },
+          { name: "Participants Roster", path: "/independence-cup/participants" },
+        ])}
+      />
 
       <div className="min-h-screen bg-gisc-cream text-gisc-ink font-inter selection:bg-gisc-gold-bright selection:text-gisc-green-deep">
         <PortalNavbar />

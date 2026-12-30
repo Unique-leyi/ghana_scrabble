@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /independence-cup/admin
+Disallow: /news/studio
+
+Sitemap: https://ghanascrabble.com/sitemap.xml

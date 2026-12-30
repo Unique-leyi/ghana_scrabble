@@ -1,4 +1,7 @@
-import Head from "next/head";
+import SeoHead, {
+  buildBreadcrumbSchema,
+  buildOrganizationSchema,
+} from "../src/components/SEO/SeoHead";
 import Navbar from "../src/components/Header/Navbar";
 import SectionAbout from "../src/components/Ui/SectionAbout";
 import Statements from "../src/components/Statement/Statements";
@@ -8,13 +11,19 @@ import { HiStar } from "react-icons/hi2";
 export default function AboutPage() {
   return (
     <>
-      <Head>
-        <title>About Us — Ghana Scrabble Association (SCAG)</title>
-        <meta
-          name="description"
-          content="About the Scrabble Association of Ghana (SCAG) — established in 1988, affiliated with the National Sports Authority, GOC, PANASA, and WESPA."
-        />
-      </Head>
+      <SeoHead
+        title="About SCAG & Executive Officers — Scrabble Association of Ghana"
+        description="Learn about the Scrabble Association of Ghana (SCAG), established in 1988, its mission, vision, executive officers led by President Haruna Adamu, and affiliations with WESPA, PANASA, GOC, and NSA."
+        path="/about"
+        keywords="About SCAG, Scrabble Association of Ghana history, Haruna Adamu SCAG, Ghana Scrabble executive officers, WESPA Ghana, PANASA"
+        jsonLd={[
+          buildOrganizationSchema(),
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About SCAG", path: "/about" },
+          ]),
+        ]}
+      />
 
       <Navbar styleName="inner_menu" />
 

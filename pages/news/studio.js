@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import Head from "next/head";
 import Link from "next/link";
+import SeoHead from "../../src/components/SEO/SeoHead";
 import {
   FiArrowLeft,
   FiArrowUpRight,
@@ -335,9 +335,12 @@ export default function NewsStudioPage() {
 
   return (
     <>
-      <Head>
-        <title>SCAG Newsroom Studio (WYSIWYG) — Ghana Scrabble Association</title>
-      </Head>
+      <SeoHead
+        title="SCAG Newsroom Studio (WYSIWYG) — Ghana Scrabble Association"
+        description="Private SCAG editorial studio."
+        path="/news/studio"
+        noIndex={true}
+      />
 
       <Navbar styleName="inner_menu" />
 

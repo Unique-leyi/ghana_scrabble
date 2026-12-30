@@ -8,50 +8,48 @@ const HEIGHT_PATTERN = [
 ];
 
 const RAW_PHOTOS = [
-  // SCAG Trials (9 unique photos)
-  { id: "trial-1", src: require("../assets/images/trial_1.jpg"), category: "SCAG Trials", year: "2023", title: "SCAG National Trials — Opening Boards", location: "Accra, Ghana" },
-  { id: "trial-2", src: require("../assets/images/trial_2.jpg"), category: "SCAG Trials", year: "2023", title: "Table One Concentration", location: "Accra, Ghana" },
-  { id: "trial-3", src: require("../assets/images/trial_3.jpg"), category: "SCAG Trials", year: "2023", title: "Clock Management Under Pressure", location: "Accra, Ghana" },
-  { id: "trial-4", src: require("../assets/images/trial_4.jpg"), category: "SCAG Trials", year: "2023", title: "Qualifying Rounds in Full Swing", location: "Accra, Ghana" },
-  { id: "trial-5", src: require("../assets/images/trial_5.jpg"), category: "SCAG Trials", year: "2023", title: "SCAG Contenders Reviewing Pairings", location: "Accra, Ghana" },
-  { id: "trial-6", src: require("../assets/images/trial_6.jpg"), category: "SCAG Trials", year: "2023", title: "Endgame Tile Tracking", location: "Accra, Ghana" },
-  { id: "trial-7", src: require("../assets/images/trial_7.jpg"), category: "SCAG Trials", year: "2023", title: "Championship Hall Focus", location: "Accra, Ghana" },
-  { id: "trial-8", src: require("../assets/images/trial_8.jpg"), category: "SCAG Trials", year: "2023", title: "National Squad Selection Desk", location: "Accra, Ghana" },
-  { id: "trial-9", src: require("../assets/images/trial_9.jpg"), category: "SCAG Trials", year: "2023", title: "Post-Round Camaraderie", location: "Accra, Ghana" },
+  // 13th African Games — Accra (14 photos)
+  { id: "aag-1", src: "/images/gallery/aag_1.jpg", category: "African Games", year: "2024", title: "13th African Games Scrabble Hall Setup", location: "Accra, Ghana" },
+  { id: "aag-1b", src: "/images/gallery/aag_1b.jpg", category: "African Games", year: "2024", title: "Championship Tables Ready for Play", location: "Accra, Ghana" },
+  { id: "aag-2", src: "/images/gallery/aag_2.jpg", category: "African Games", year: "2024", title: "Continental Contenders in Action", location: "Accra, Ghana" },
+  { id: "aag-3", src: "/images/gallery/aag_3.jpg", category: "African Games", year: "2024", title: "High-Stakes Board Concentration", location: "Accra, Ghana" },
+  { id: "aag-4", src: "/images/gallery/aag_4.jpg", category: "African Games", year: "2024", title: "Accra 2023 Scrabble Arena Floor", location: "Accra, Ghana" },
+  { id: "aag-5", src: "/images/gallery/aag_5.jpg", category: "African Games", year: "2024", title: "Table One Feature Matchup", location: "Accra, Ghana" },
+  { id: "aag-6", src: "/images/gallery/aag_6.jpg", category: "African Games", year: "2024", title: "Team Ghana Representing with Pride", location: "Accra, Ghana" },
+  { id: "aag-7", src: "/images/gallery/aag_7.jpg", category: "African Games", year: "2024", title: "Mid-Round Clock & Rack Strategy", location: "Accra, Ghana" },
+  { id: "aag-8", src: "/images/gallery/aag_8.jpg", category: "African Games", year: "2024", title: "PANASA & SCAG Officials on Duty", location: "Accra, Ghana" },
+  { id: "aag-8a", src: "/images/gallery/aag_8a.jpg", category: "African Games", year: "2024", title: "Scorecard & Pairings Review", location: "Accra, Ghana" },
+  { id: "aag-9", src: "/images/gallery/aag_9.jpg", category: "African Games", year: "2024", title: "Endgame Precision Under the Lights", location: "Accra, Ghana" },
+  { id: "aag-10", src: "/images/gallery/aag_10.jpg", category: "African Games", year: "2024", title: "African Games Delegates & Players", location: "Accra, Ghana" },
+  { id: "aag-11", src: "/images/gallery/aag_11.jpg", category: "African Games", year: "2024", title: "Medal Contention Rounds", location: "Accra, Ghana" },
+  { id: "aag-12", src: "/images/gallery/aag_12.jpg", category: "African Games", year: "2024", title: "13th African Games Closing Moments", location: "Accra, Ghana" },
 
-  // Abuja (9 unique photos)
-  { id: "abuja-1", src: require("../assets/images/gallery_1.jpg"), category: "Abuja", year: "2022", title: "Abuja Championship Arena", location: "Abuja" },
-  { id: "abuja-2", src: require("../assets/images/gallery_2.jpg"), category: "Abuja", year: "2022", title: "Team Ghana on Continental Duty", location: "Abuja" },
-  { id: "abuja-3", src: require("../assets/images/gallery_3.jpg"), category: "Abuja", year: "2022", title: "West African Matchup", location: "Abuja" },
-  { id: "abuja-4", src: require("../assets/images/gallery_4.jpg"), category: "Abuja", year: "2022", title: "High-Stakes Round Action", location: "Abuja" },
-  { id: "abuja-5", src: require("../assets/images/gallery_5.jpg"), category: "Abuja", year: "2022", title: "Tournament Floor Overview", location: "Abuja" },
-  { id: "abuja-6", src: require("../assets/images/gallery_9.jpg"), category: "Abuja", year: "2022", title: "Masters Division Showdown", location: "Abuja" },
-  { id: "abuja-7", src: require("../assets/images/gallery_10.jpg"), category: "Abuja", year: "2022", title: "Mid-Round Board Analysis", location: "Abuja" },
-  { id: "abuja-8", src: require("../assets/images/gallery_11.jpg"), category: "Abuja", year: "2022", title: "Continental Delegates & Players", location: "Abuja" },
-  { id: "abuja-9", src: require("../assets/images/gallery_12.jpg"), category: "Abuja", year: "2022", title: "Abuja Closing Highlights", location: "Abuja" },
+  // Team Ghana & SCAG International (8 photos)
+  { id: "scag-1", src: "/images/gallery/scag_1.jpg", category: "SCAG Showcase", year: "2024", title: "Ghanaian Heritage on the World Stage", location: "International" },
+  { id: "scag-2", src: "/images/gallery/scag_2.jpg", category: "SCAG Showcase", year: "2024", title: "Team Ghana Championship Delegation", location: "Accra, Ghana" },
+  { id: "scag-3", src: "/images/gallery/scag_3.jpg", category: "SCAG Showcase", year: "2024", title: "SCAG Masters & Officials", location: "Accra, Ghana" },
+  { id: "scag-4", src: "/images/gallery/scag_4.jpg", category: "SCAG Showcase", year: "2024", title: "National Championship Highlight", location: "Accra, Ghana" },
+  { id: "scag-5", src: "/images/gallery/scag_5.jpg", category: "SCAG Showcase", year: "2024", title: "Competitive Play & Sportsmanship", location: "Accra, Ghana" },
+  { id: "scag-6", src: "/images/gallery/scag_6.jpg", category: "SCAG Showcase", year: "2024", title: "SCAG Tournament Community", location: "Accra, Ghana" },
+  { id: "scag-7", src: "/images/gallery/scag_7.jpg", category: "SCAG Showcase", year: "2024", title: "Trophy & Recognition Moments", location: "Accra, Ghana" },
+  { id: "scag-8", src: "/images/gallery/scag_8.jpg", category: "SCAG Showcase", year: "2024", title: "Scrabble Association of Ghana Family", location: "Accra, Ghana" },
 
-  // Edo (8 unique photos)
-  { id: "edo-1", src: require("../assets/images/gallery_6.jpg"), category: "Edo", year: "2022", title: "Edo Open Championship Tables", location: "Benin City" },
-  { id: "edo-2", src: require("../assets/images/gallery_7.jpg"), category: "Edo", year: "2022", title: "Precision Play on the Main Floor", location: "Benin City" },
-  { id: "edo-3", src: require("../assets/images/gallery_8.jpg"), category: "Edo", year: "2022", title: "Regional Rivals Face Off", location: "Benin City" },
-  { id: "edo-4", src: require("../assets/images/gallery_13.jpg"), category: "Edo", year: "2022", title: "Ghana Delegation in Edo", location: "Benin City" },
-  { id: "edo-5", src: require("../assets/images/gallery_14.jpg"), category: "Edo", year: "2022", title: "Scorecard Verification", location: "Benin City" },
-  { id: "edo-6", src: require("../assets/images/gallery_15.jpg"), category: "Edo", year: "2022", title: "Late-Round Tension", location: "Benin City" },
-  { id: "edo-7", src: require("../assets/images/gallery_16.jpg"), category: "Edo", year: "2022", title: "Awards & Recognition", location: "Benin City" },
-  { id: "edo-8", src: require("../assets/images/gallery_17.jpg"), category: "Edo", year: "2022", title: "Tournament Community Portrait", location: "Benin City" },
+  // Side Events & Arena (7 photos)
+  { id: "side-1", src: "/images/gallery/side_1.jpg", category: "Side Events", year: "2024", title: "Tournament Desk & Main Hall", location: "Accra, Ghana" },
+  { id: "side-2", src: "/images/gallery/side_2.jpg", category: "Side Events", year: "2024", title: "Side Event Opening Rounds", location: "Accra, Ghana" },
+  { id: "side-3", src: "/images/gallery/side_3.jpg", category: "Side Events", year: "2024", title: "Focused Matchup on the Floor", location: "Accra, Ghana" },
+  { id: "side-4", src: "/images/gallery/side_4.jpg", category: "Side Events", year: "2024", title: "Players Analyzing the Board", location: "Accra, Ghana" },
+  { id: "side-5", src: "/images/gallery/side_5.jpg", category: "Side Events", year: "2024", title: "Afternoon Session Competition", location: "Accra, Ghana" },
+  { id: "side-6", src: "/images/gallery/side_6.jpg", category: "Side Events", year: "2024", title: "Post-Game Discussion & Camaraderie", location: "Accra, Ghana" },
+  { id: "side-7", src: "/images/gallery/side_7.jpg", category: "Side Events", year: "2024", title: "Side Event Closing Highlights", location: "Accra, Ghana" },
 
-  // Ilorin (11 unique photos)
-  { id: "ilorin-1", src: require("../assets/images/ilorin_1.jpg"), category: "Ilorin", year: "2022", title: "Ilorin Championship Opening", location: "Ilorin" },
-  { id: "ilorin-2", src: require("../assets/images/ilorin_2.jpg"), category: "Ilorin", year: "2022", title: "Classic Board Craftsmanship", location: "Ilorin" },
-  { id: "ilorin-3", src: require("../assets/images/ilorin_3.jpg"), category: "Ilorin", year: "2022", title: "Strategic Opening Moves", location: "Ilorin" },
-  { id: "ilorin-4", src: require("../assets/images/ilorin_4.jpg"), category: "Ilorin", year: "2022", title: "Focused Match Play", location: "Ilorin" },
-  { id: "ilorin-5", src: require("../assets/images/ilorin_5.jpg"), category: "Ilorin", year: "2022", title: "PANASA Players Gathering", location: "Ilorin" },
-  { id: "ilorin-6", src: require("../assets/images/ilorin_6.jpg"), category: "Ilorin", year: "2022", title: "Championship Round Pairings", location: "Ilorin" },
-  { id: "ilorin-7", src: require("../assets/images/ilorin_7.jpg"), category: "Ilorin", year: "2022", title: "Deep Endgame Calculation", location: "Ilorin" },
-  { id: "ilorin-8", src: require("../assets/images/ilorin_8.jpg"), category: "Ilorin", year: "2022", title: "Afternoon Session Intensity", location: "Ilorin" },
-  { id: "ilorin-9", src: require("../assets/images/ilorin_9.jpg"), category: "Ilorin", year: "2022", title: "Podium Contenders in Action", location: "Ilorin" },
-  { id: "ilorin-10", src: require("../assets/images/ilorin_10.jpg"), category: "Ilorin", year: "2022", title: "Officials & Players Showcase", location: "Ilorin" },
-  { id: "ilorin-11", src: require("../assets/images/ilorin_11.jpg"), category: "Ilorin", year: "2022", title: "Closing Ceremony Celebration", location: "Ilorin" },
+  // Board Craft & Community (6 photos)
+  { id: "comm-1", src: "/images/gallery/news3.jpeg", category: "Community", year: "2024", title: "SCAG Federation Spotlight", location: "Accra, Ghana" },
+  { id: "comm-2", src: "/images/gallery/news4.jpeg", category: "Community", year: "2024", title: "Ghana Scrabble Community Gathering", location: "Accra, Ghana" },
+  { id: "comm-3", src: "/images/gallery/scrabble_1.png", category: "Community", year: "2024", title: "Classic Championship Scrabble Board", location: "Accra, Ghana" },
+  { id: "comm-4", src: "/images/gallery/scrabble_2.png", category: "Community", year: "2024", title: "Tournament Tiles in Motion", location: "Accra, Ghana" },
+  { id: "comm-5", src: "/images/gallery/scrabble_3.png", category: "Community", year: "2024", title: "Precision Word Craftsmanship", location: "Accra, Ghana" },
+  { id: "comm-6", src: "/images/gallery/scrabble_4.jpg", category: "Community", year: "2024", title: "Close-Up on the Scrabble Grid", location: "Accra, Ghana" },
 ];
 
 export const GALLERY_PHOTOS = RAW_PHOTOS.map((item, idx) => ({
@@ -61,8 +59,8 @@ export const GALLERY_PHOTOS = RAW_PHOTOS.map((item, idx) => ({
 
 export const GALLERY_CATEGORIES = [
   "All",
-  "SCAG Trials",
-  "Abuja",
-  "Edo",
-  "Ilorin",
+  "African Games",
+  "SCAG Showcase",
+  "Side Events",
+  "Community",
 ];

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Executive Officer Avatar Placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D3B22"/>
+      <stop offset="100%" stop-color="#082817"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#E8B93A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#082817" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <rect width="400" height="500" fill="url(#glow)"/>
+  <circle cx="200" cy="185" r="68" fill="#FAF7F0" fill-opacity="0.16" stroke="#D4A024" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M88 415 C96 322, 146 286, 200 286 C254 286, 304 322, 312 415 Z" fill="#FAF7F0" fill-opacity="0.16" stroke="#D4A024" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="200" cy="185" r="50" fill="#FAF7F0" fill-opacity="0.12"/>
+</svg>

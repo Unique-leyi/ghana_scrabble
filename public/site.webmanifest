@@ -1,0 +1,23 @@
+{
+  "name": "Scrabble Association of Ghana (SCAG)",
+  "short_name": "SCAG Ghana",
+  "description": "Official portal of the Scrabble Association of Ghana (SCAG) — national ratings, newsroom, player resources, and the Ghana Independence Scrabble Cup 2027.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#082817",
+  "theme_color": "#082817",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

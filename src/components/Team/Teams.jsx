@@ -4,9 +4,10 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiInfo,
+  FiMail,
+  FiPhone,
   FiX,
 } from "react-icons/fi";
-import { FaFacebookF, FaLinkedinIn, FaTwitter } from "react-icons/fa";
 import { HiStar } from "react-icons/hi2";
 import { teamData } from "../../../pages/api/teamData";
 
@@ -154,6 +155,7 @@ function Teams() {
                       src={member.image}
                       alt={member.name}
                       fill
+                      unoptimized={Boolean(member.isPlaceholder)}
                       priority={absOffset <= 1}
                       sizes="320px"
                       style={{
@@ -189,27 +191,26 @@ function Teams() {
                       className="absolute bottom-5 inset-x-0 flex items-center justify-center gap-2.5 z-10"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      <a
-                        href="#"
-                        aria-label={`${member.name} Facebook`}
-                        className="w-9 h-9 rounded-full bg-white/25 hover:bg-siteyellow backdrop-blur-md border border-white/40 hover:border-siteyellow text-white hover:text-black flex items-center justify-center transition-all"
-                      >
-                        <FaFacebookF className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href="#"
-                        aria-label={`${member.name} LinkedIn`}
-                        className="w-9 h-9 rounded-full bg-white/25 hover:bg-siteyellow backdrop-blur-md border border-white/40 hover:border-siteyellow text-white hover:text-black flex items-center justify-center transition-all"
-                      >
-                        <FaLinkedinIn className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href="#"
-                        aria-label={`${member.name} X`}
-                        className="w-9 h-9 rounded-full bg-white/25 hover:bg-siteyellow backdrop-blur-md border border-white/40 hover:border-siteyellow text-white hover:text-black flex items-center justify-center transition-all"
-                      >
-                        <FaTwitter className="w-3.5 h-3.5" />
-                      </a>
+                      {member.phone && (
+                        <a
+                          href={`tel:${member.phone}`}
+                          title={`Call ${member.name}`}
+                          aria-label={`Call ${member.name}`}
+                          className="w-9 h-9 rounded-full bg-white/25 hover:bg-siteyellow backdrop-blur-md border border-white/40 hover:border-siteyellow text-white hover:text-black flex items-center justify-center transition-all"
+                        >
+                          <FiPhone className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}`}
+                          title={`Email ${member.name}`}
+                          aria-label={`Email ${member.name}`}
+                          className="w-9 h-9 rounded-full bg-white/25 hover:bg-siteyellow backdrop-blur-md border border-white/40 hover:border-siteyellow text-white hover:text-black flex items-center justify-center transition-all"
+                        >
+                          <FiMail className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                       <button
                         type="button"
                         onClick={() => setBioModalOpen(true)}
@@ -321,11 +322,12 @@ function Teams() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="kente-ribbon h-1.5 w-full md:col-span-12" />
-            <div className="md:col-span-5 relative min-h-[260px] md:min-h-[380px] bg-black">
+            <div className="md:col-span-5 relative min-h-[260px] md:min-h-[380px] bg-gisc-green-deep">
               <Image
                 src={activeMember.image}
                 alt={activeMember.name}
                 fill
+                unoptimized={Boolean(activeMember.isPlaceholder)}
                 style={{
                   objectFit: "cover",
                   objectPosition: activeMember.focus || "50% 25%",
@@ -354,6 +356,29 @@ function Teams() {
                 <p className="mt-4 text-sm text-black/80 leading-[1.8]">
                   {activeMember.details}
                 </p>
+
+                {(activeMember.phone || activeMember.email) && (
+                  <div className="mt-5 space-y-2 rounded-2xl bg-white border border-black/10 p-4 text-xs">
+                    {activeMember.phone && (
+                      <a
+                        href={`tel:${activeMember.phone}`}
+                        className="flex items-center gap-2.5 font-mono font-semibold text-gisc-green hover:text-gisc-gold-muted"
+                      >
+                        <FiPhone className="w-3.5 h-3.5 text-gisc-gold-muted shrink-0" />
+                        <span>{activeMember.phone}</span>
+                      </a>
+                    )}
+                    {activeMember.email && (
+                      <a
+                        href={`mailto:${activeMember.email}`}
+                        className="flex items-center gap-2.5 font-medium text-gisc-green hover:text-gisc-gold-muted break-all"
+                      >
+                        <FiMail className="w-3.5 h-3.5 text-gisc-gold-muted shrink-0" />
+                        <span>{activeMember.email}</span>
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
               <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between text-xs">
                 <span className="font-mono font-bold text-gisc-gold-muted">
